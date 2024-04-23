@@ -2,9 +2,13 @@
 
 ***
 
-## Description
-## Justification
-## Research
+## Project Overview
+This project focuses on an intriguing aspect of artificial intelligence within game environments: how different utility functions influence the behavior of autonomous agents. Set in a simulated marine world, the agents—small boats and pirates—navigate a dynamic playing field dotted with yellow boxes. These boxes are the game's currency, points for the small boats and a dual opportunity for points and predation for the pirate boats.
+
+## Core of the Simulation
+Agents interact with their world through a system akin to echolocation, using "rays of sight" to sense their surroundings. These rays extend around the agents, scanning for objects within a set range, known as Sight. Each detected object assigns a utility value to the direction it's found in, guiding the agents towards the highest utility path—a calculated decision based on the potential payoff of their actions.
+
+## Examining Utility Functions
 The current utility calculation linearly maps the distance to a utility value. Something that could make things interesting is to experiment with non-linear mappings, such as exponential, logarithmic, or quadratic functions, which can emphasize or de-emphasize the effects of distance on the agents.
 ### Quadratic Utility Function
 This function could be used to penalize distance harsher than a linear relationship would allow. This function squares the distance, therefore, accelerating the rate of utility loss with distance.
@@ -57,6 +61,11 @@ The logarithmic utility function is great for scenarios where the initial increm
 `float scaleParameter = 5f;`
 
 `var distanceIndex = 1.0f - Mathf.Log(1 + distanceNormalized * scaleParameter);`
+
+## Purpose and Hypothesis
+The purpose of the experiment is not just to find which utility function maximizes point collection but to deeply understand how these functions dictate the agents' behavior patterns. Do they become more cautious, aggressive, or strategic? How does the change from a linear to a non-linear utility function alter their priorities within the game?
+
+It's hypothesized that non-linear utility functions will lead to more nuanced behaviors, reflecting a greater or lesser aversion to risk based on the increased or decreased emphasis on distance.
 
 ## Results
 The first thing I needed to do was to set up a way to be able to collect data from each boat as I run the simulation. So i modified the existing Smart Boats project and added methods to collect data ath the end of each generation. However, I was only interested in collecting the data of the best "Pirate Boat" and "Normal Boat" of each generation. I then added a way to export this data to an .csv file because I was planning on using Pandas in python to process all the data. Git Repo: [Data Analysis](https://github.com/Payo502/data_Analysis_Smart_Boats.git)
