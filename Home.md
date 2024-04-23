@@ -1,6 +1,9 @@
 # Comparing Different Utility Functions
 ## Description
 ## Justification
-## Looking at the different utility functions
-### Quadratic 
+## Research
+### Quadratic Utility Function
+### Exponential Utility Function
+### Logarithmic Utility Function
 
+## Regression Model
