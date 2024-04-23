@@ -63,20 +63,7 @@ The logarithmic utility function is great for scenarios where the initial increm
 `var distanceIndex = 1.0f - Mathf.Log(1 + distanceNormalized * scaleParameter);`
 
 ## Purpose and Hypothesis
-The purpose of the experiment is not just to find which utility function maximizes point collection but to deeply understand how these functions dictate the agents' behavior patterns. Do they become more cautious, aggressive, or strategic? How does the change from a linear to a non-linear utility function alter their priorities within the game?
 
-It's hypothesized that non-linear utility functions will lead to more nuanced behaviors, reflecting a greater or lesser aversion to risk based on the increased or decreased emphasis on distance.
-
-## Results
-The first thing I needed to do was to set up a way to be able to collect data from each boat as I run the simulation. So i modified the existing Smart Boats project and added methods to collect data ath the end of each generation. However, I was only interested in collecting the data of the best "Pirate Boat" and "Normal Boat" of each generation. I then added a way to export this data to an .csv file because I was planning on using Pandas in python to process all the data. Git Repo: [Data Analysis](https://github.com/Payo502/data_Analysis_Smart_Boats.git)
-
-When I was testing I would run the simulation for a couple of generations and then open the csv file it created and compare all the stats with the ones on the saved prefabs, to ensure that I was colling the right data at the right time. 
-
-On the surface level I was testing, what utility function would work the best to allow the "Pirate Boats" and "Normal Boats" to gain the most points, but on a deeper level I was more interested in figuring out what characteristic of the agents contributed the most to the success of the agents. And expore how this changes by changing the utility function used by the agents. 
-
-### Initial Results
-The first comparison is between each of the utility functions in comparison to the original linear utility function. I compared them over 300 generations, and calculated the avarage points gained for every 5 generations, since the variation from generation to generation was very minimal. Separating them would give me a much clearer idea of how the simulation is developing. 
-I also looked at the effects of changing utiliti functions for both the "Pirate Boats" and the "Normal Boats".
 
 
 ## Big-O Notation
