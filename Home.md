@@ -66,6 +66,9 @@ When I was testing I would run the simulation for a couple of generations and th
 On the surface level I was testing, what utility function would work the best to allow the "Pirate Boats" and "Normal Boats" to gain the most points, but on a deeper level I was more interested in figuring out what characteristic of the agents contributed the most to the success of the agents. And expore how this changes by changing the utility function used by the agents. 
 
 ### Initial Results
+The first comparison is between each of the utility functions in comparison to the original linear utility function. I compared them over 300 generations, and calculated the avarage points gained for every 5 generations, since the variation from generation to generation was very minimal. Separating them would give me a much clearer idea of how the simulation is developing. 
+I also looked at the effects of changing utiliti functions for both the "Pirate Boats" and the "Normal Boats".
+
 
 ## Big-O Notation
 
