@@ -58,6 +58,15 @@ The logarithmic utility function is great for scenarios where the initial increm
 
 `var distanceIndex = 1.0f - Mathf.Log(1 + distanceNormalized * scaleParameter);`
 
+## Results
+The first thing I needed to do was to set up a way to be able to collect data from each boat as I run the simulation. So i modified the existing Smart Boats project and added methods to collect data ath the end of each generation. However, I was only interested in collecting the data of the best "Pirate Boat" and "Normal Boat" of each generation. I then added a way to export this data to an .csv file because I was planning on using Pandas in python to process all the data. Git Repo: [Data Analysis](https://github.com/Payo502/data_Analysis_Smart_Boats.git)
+
+When I was testing I would run the simulation for a couple of generations and then open the csv file it created and compare all the stats with the ones on the saved prefabs, to ensure that I was colling the right data at the right time. 
+
+On the surface level I was testing, what utility function would work the best to allow the "Pirate Boats" and "Normal Boats" to gain the most points, but on a deeper level I was more interested in figuring out what characteristic of the agents contributed the most to the success of the agents. And expore how this changes by changing the utility function used by the agents. 
+
+### Initial Results
+
 ## Big-O Notation
 
 ## Regression Model
