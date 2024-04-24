@@ -67,5 +67,17 @@ The logarithmic utility function is great for scenarios where the initial increm
 
 
 ## Big-O Notation
+This section presents a Big O complexity analysis of the quadratic, exponential and logarithmic utility functions used in the simulation.
+
+The quadratic utility function includes basic arithmetic operations and a single squaring operation. These are time-constant operations, resulting in O(1) complexity for a single operation.
+The overall impact: Since each agent performs this calculation independently and only once per decision making step, the overall complexity for an "n" amount of agents remains linear, O(n).
+
+The exponential utility function involves a series expansion, which can be considered O(1) due to the fixed number of elements calculated.
+The overall impact: Similar to the quadratic function, the exponential utility calcualted for "n" number of agents will result in O(n).
+
+The logarithmic computation is generally more complex than a linear arithmetic, but its still considered constant-time.
+The overall impact: For "n" agents the complexity is again O(n).
+
+While the individual complexity of the utility functions is O(1), the overall impact on the simulation is of O(n) complexity, proportional to the number of agents. However, its important to take into account that while they are all O(1), you have to look at the hidden constants as complex operations like exponential and logarithmic can be more computationally taxing. 
 
 ## Regression Model
