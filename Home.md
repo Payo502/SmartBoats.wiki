@@ -90,19 +90,32 @@ The bar graph shows variability in the average points per generation, suggesting
 
 To investigate this behahviour further I will conduct a detailed analysis of the moving speed and sight over generations, potentially using line plots, to understand if the agents optimize their movement and sight parameters to take advantage of this logarithmic utility.
 
+![SightComparisonLinearVLogarithmic](https://github.com/Payo502/SmartBoats/assets/125614031/a975624b-9c0e-49bc-9b2d-3415585e6db3)
+There's an evident difference in the sight parameter when comparing the linear and logarithmic utility functions. With the linear function, sight appears to decrease steadily over time, suggesting that agents may find close objects significantly more valuable and thus do not require as long a range of sight. On the other hand, the sight for agents under the logarithmic utility function remains relatively consistent and higher. This could indicate that, with the diminishing returns of distance encoded in the logarithmic function, agents prioritize maintaining a broader field of vision to capture more opportunities, even if they are further away.
 
+![MovingSpeedComparisonLinearVLogarithmic](https://github.com/Payo502/SmartBoats/assets/125614031/1cdf9ce5-f536-4c48-b413-56505809306b)
+Agents using the linear utility function gradually increase their moving speed, implying an evolutionary push towards faster agents who can reach nearby objects more quickly. Conversely, agents with the logarithmic utility function maintain a relatively stable and lower moving speed throughout the generations. This stability may suggest that the logarithmic function does not pressurize agents towards speed, possibly because the initial increase in utility at close distances doesn't provide enough of an evolutionary advantage to warrant higher speeds.
+
+An intriguing correlation arises between sight and moving speed in the context of utility functions. For linear utility, the decrease in sight and increase in speed might mean agents evolve towards a 'hit-and-run' strategy: moving quickly to nearby objects within a shorter visual range. For logarithmic utility, the higher constant sight paired with stable moving speed could mean agents favor a 'wait-and-see' approach: staying vigilant over a broader area and moving deliberately to ensure they don’t overlook distant opportunities that are still valuable.
 
 ![NormalBoatsExponentialGvP](https://github.com/Payo502/SmartBoats/assets/125614031/b3defbe5-05f6-4611-91ad-cfff43abfeb7)
 The exponential function appears to lead to an overall higher point accumulation compared to the linear function. This might suggest that the steeper decrease in utility value makes closer targets much more appealing, encouraging a focused collection strategy.
 
 I believe that to get more information on what attribute (moving speed, sight) directly contributes to the higher accumulation of points, I will conduct a regression analysis to find out exactly what attributes lead to the higher point count.
 
+![RegressionAnalysisLinearVExponential](https://github.com/Payo502/SmartBoats/assets/125614031/d9b2e80d-16aa-4d87-8e22-7542b468e3af)
+The bars represent the coefficients obtained from the regression model, which quantify the influence of each attribute on the agents' point collection.
+
+Notably, 'Moving Speed' seems to have a significant positive influence in both utility function scenarios, indicated by the positive coefficients. However, its importance appears to diminish in the exponential model, suggesting that as the utility function places more emphasis on the proximity of targets, the agents' speed becomes slightly less critical.
+
+'Steps' and 'Sight' show an interesting inversion. While 'Steps' have a positive impact in the linear model, it turns negative in the exponential model. Conversely, 'Sight' has a negative coefficient in the linear model and becomes positive with the exponential utility. This suggests that under the exponential utility function, being able to see further may become more advantageous than simply moving more steps, possibly because agents can better evaluate distant opportunities.
+
 ![NormalBoatsQuadraticGvP](https://github.com/Payo502/SmartBoats/assets/125614031/fbba08f1-b2dc-44d6-be5d-8e1d9899a40b)
 Fluctuations in the performance of the quadratic function may indicate a balanced strategy where boats weigh the costs and benefits of distant versus close targets more dynamically.
 
 I plan to utilize residual plots from the regression analysis, as they offer a clear visual representation of prediction discrepancies. This will allow me to pinpoint the accuracy of different utility functions in forecasting the agents' successful behaviors and refine our understanding of their decision-making processes.
 
+![ResidualPlotLinearVQuadratic](https://github.com/Payo502/SmartBoats/assets/125614031/b3770e52-90c3-4e64-9174-cb36e20843a1)
+Observing the red dots (representing linear function) clustering closer to the zero line and the blue dots (representing quadratic function) showing a broader spread, we can infer that the linear utility function provides a more consistent and predictable behavior pattern. This predictability could stem from the linear nature of the utility, where agents' decisions have direct proportionality to distance from the objects.
 
-
-## Regression Model
-
+However, the broader scatter of residuals for the quadratic utility function suggests a more complex behavior pattern, potentially indicating a less predictable but possibly more complex decision-making process. The quadratic nature, with its accelerating penalty for distance, might cause agents to adopt more variable strategies, which could be beneficial in a more dynamic environment but harder to predict accurately.
