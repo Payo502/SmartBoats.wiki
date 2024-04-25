@@ -63,7 +63,8 @@ The logarithmic utility function is great for scenarios where the initial increm
 `var distanceIndex = 1.0f - Mathf.Log(1 + distanceNormalized * scaleParameter);`
 
 ## Purpose and Hypothesis
-
+The expectation is that these behaviors will manifest as a significant shift in how agents assess the value of immediate versus distant rewards. 
+The overarching goal is not only to identify the most efficient utility function in terms of point accumulation but also to discover the mechanics that result in the highest levels of performance and adaptability in agent behavior.
 
 
 ## Big-O Notation
@@ -80,4 +81,28 @@ The overall impact: For "n" agents the complexity is again O(n).
 
 While the individual complexity of the utility functions is O(1), the overall impact on the simulation is of O(n) complexity, proportional to the number of agents. However, its important to take into account that while they are all O(1), you have to look at the hidden constants as complex operations like exponential and logarithmic can be more computationally taxing. 
 
+## Initial Results
+
+Focusing on normal boats was more insightful for the study since they showed greater changes in behavior when different utility functions were applied. Pirates had a simpler goal, which didn't vary as much, but the normal boats had to balance risk and reward more delicately, giving us clearer data on how utility functions affect agent decisions.
+
+![NormalBoatsLogarithmicGvP](https://github.com/Payo502/SmartBoats/assets/125614031/bf7b18e1-a50d-49bf-9d5f-da145832ce91)
+The bar graph shows variability in the average points per generation, suggesting that the logarithmic function may provide a strong early advantage, potentially due to its initial high utility for closer targets. However, it seems to lose consistency over time.
+
+To investigate this behahviour further I will conduct a detailed analysis of the moving speed and sight over generations, potentially using line plots, to understand if the agents optimize their movement and sight parameters to take advantage of this logarithmic utility.
+
+
+
+![NormalBoatsExponentialGvP](https://github.com/Payo502/SmartBoats/assets/125614031/b3defbe5-05f6-4611-91ad-cfff43abfeb7)
+The exponential function appears to lead to an overall higher point accumulation compared to the linear function. This might suggest that the steeper decrease in utility value makes closer targets much more appealing, encouraging a focused collection strategy.
+
+I believe that to get more information on what attribute (moving speed, sight) directly contributes to the higher accumulation of points, I will conduct a regression analysis to find out exactly what attributes lead to the higher point count.
+
+![NormalBoatsQuadraticGvP](https://github.com/Payo502/SmartBoats/assets/125614031/fbba08f1-b2dc-44d6-be5d-8e1d9899a40b)
+Fluctuations in the performance of the quadratic function may indicate a balanced strategy where boats weigh the costs and benefits of distant versus close targets more dynamically.
+
+I plan to utilize residual plots from the regression analysis, as they offer a clear visual representation of prediction discrepancies. This will allow me to pinpoint the accuracy of different utility functions in forecasting the agents' successful behaviors and refine our understanding of their decision-making processes.
+
+
+
 ## Regression Model
+
