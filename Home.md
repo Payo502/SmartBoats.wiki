@@ -81,7 +81,7 @@ The overall impact: For "n" agents the complexity is again O(n).
 
 While the individual complexity of the utility functions is O(1), the overall impact on the simulation is of O(n) complexity, proportional to the number of agents. However, its important to take into account that while they are all O(1), you have to look at the hidden constants as complex operations like exponential and logarithmic can be more computationally taxing. 
 
-## Initial Results
+## Results
 
 Focusing on normal boats was more insightful for the study since they showed greater changes in behavior when different utility functions were applied. Pirates had a simpler goal, which didn't vary as much, but the normal boats had to balance risk and reward more delicately, giving us clearer data on how utility functions affect agent decisions.
 
