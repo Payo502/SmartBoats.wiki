@@ -5,6 +5,11 @@
 ## Project Overview
 This project focuses on an intriguing aspect of artificial intelligence within game environments: how different utility functions influence the behavior of autonomous agents. Set in a simulated marine world, the agents—small boats and pirates—navigate a dynamic playing field dotted with yellow boxes. These boxes are the game's currency, points for the small boats and a dual opportunity for points and predation for the pirate boats.
 
+In exploring the interplay between utility functions and agent behavior in game environments, we draw upon established research in artificial intelligence. A foundational work in this area is "Artificial Intelligence: A Modern Approach" by Stuart Russell and Peter Norvig, which provides a comprehensive examination of AI principles and practices. The authors discuss utility theory and its application to AI, highlighting the importance of designing utility functions that guide agents towards desired outcomes (Russell & Norvig, 2010).
+
+Russell, S., & Norvig, P. (2010). Artificial Intelligence: A Modern Approach (3rd ed.). Prentice Hall.
+
+
 ## Core of the Simulation
 Agents interact with their world through a system akin to echolocation, using "rays of sight" to sense their surroundings. These rays extend around the agents, scanning for objects within a set range, known as Sight. Each detected object assigns a utility value to the direction it's found in, guiding the agents towards the highest utility path—a calculated decision based on the potential payoff of their actions.
 
